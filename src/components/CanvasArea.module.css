@@ -1,0 +1,51 @@
+.canvasWrapper {
+  flex: 1;
+  overflow: auto;
+  background: var(--bg-void);
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 32px;
+  position: relative;
+}
+
+/* Dot grid bg */
+.canvasWrapper::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(108,99,255,0.12) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.canvasContainer {
+  position: relative;
+  flex-shrink: 0;
+  box-shadow:
+    0 0 0 1px rgba(108,99,255,0.2),
+    0 20px 80px rgba(0,0,0,0.8),
+    0 0 60px rgba(108,99,255,0.05);
+  z-index: 1;
+  /* Checkerboard to show transparency */
+  background-image: repeating-conic-gradient(#1a1a2e 0% 25%, #13131e 0% 50%);
+  background-size: 16px 16px;
+}
+
+.canvasResizeHandle {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: var(--accent-primary);
+  cursor: se-resize;
+  border-radius: 2px;
+  opacity: 0.7;
+  transition: opacity 0.15s;
+  z-index: 100;
+  box-shadow: 0 0 6px var(--accent-primary);
+}
+
+.canvasResizeHandle:hover {
+  opacity: 1;
+}
